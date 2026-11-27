@@ -1,31 +1,40 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
-function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'dark';
-  const stored = localStorage.getItem('theme');
-  if (stored === 'light' || stored === 'dark') return stored;
-  // Default to dark for this design; respect system preference if no choice yet.
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'dark';
+/*
+ * Theme lives in a tiny module-level store so every component (navbar toggle,
+ * command palette, terminal) shares one source of truth and stays in sync.
+ */
+const listeners = new Set<() => void>();
+
+function readTheme(): Theme {
+  if (typeof document === 'undefined') return 'dark';
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 }
 
-/**
- * Manages the light/dark theme by toggling the `dark` class on <html>,
- * persisting the choice to localStorage so it survives reloads.
- */
-export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', theme === 'dark');
+export function setTheme(theme: Theme) {
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  try {
     localStorage.setItem('theme', theme);
-  }, [theme]);
+  } catch {
+    /* storage unavailable — theme still applies for this visit */
+  }
+  listeners.forEach((l) => l());
+}
 
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }, []);
+export function toggleTheme() {
+  setTheme(readTheme() === 'dark' ? 'light' : 'dark');
+}
 
-  return { theme, toggleTheme };
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** Current theme + toggle. The initial class is set in index.html before paint. */
+export function useTheme() {
+  const theme = useSyncExternalStore(subscribe, readTheme, () => 'dark' as Theme);
+  const toggle = useCallback(() => toggleTheme(), []);
+  return { theme, toggleTheme: toggle };
 }

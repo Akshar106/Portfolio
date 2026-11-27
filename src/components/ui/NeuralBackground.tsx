@@ -25,7 +25,19 @@ export default function NeuralBackground({ className = '' }: { className?: strin
     const mouse = { x: -9999, y: -9999 };
     let raf = 0;
 
-    const isDark = () => document.documentElement.classList.contains('dark');
+    // Colours follow the active accent palette (CSS vars set per role lens).
+    let lineBase = '';
+    let dotBase = '';
+    const readColors = () => {
+      const css = getComputedStyle(document.documentElement);
+      const dark = document.documentElement.classList.contains('dark');
+      const toRgb = (v: string) => v.trim().split(/\s+/).join(', ');
+      lineBase = toRgb(css.getPropertyValue(dark ? '--a-400' : '--a-500'));
+      dotBase = toRgb(css.getPropertyValue(dark ? '--a-300' : '--a-600'));
+    };
+    readColors();
+    const themeObserver = new MutationObserver(readColors);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-lens'] });
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -51,9 +63,6 @@ export default function NeuralBackground({ className = '' }: { className?: strin
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
-      const dark = isDark();
-      const lineBase = dark ? '120, 170, 255' : '60, 110, 230';
-      const dotBase = dark ? '150, 190, 255' : '40, 90, 220';
       const linkDist = 130;
 
       for (let i = 0; i < nodes.length; i++) {
@@ -128,6 +137,7 @@ export default function NeuralBackground({ className = '' }: { className?: strin
 
     return () => {
       cancelAnimationFrame(raf);
+      themeObserver.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeave);

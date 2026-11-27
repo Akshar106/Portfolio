@@ -4,20 +4,114 @@
  * ─────────────────────────────────────────────────────────────────────────
  *  Edit the values here to update any section on the page — the components
  *  read everything from this file, so you never have to touch them.
+ *
+ *  ROLE LENSES: the site can be "tailored" for four kinds of roles. Most
+ *  content is tagged with the lenses it's most relevant to (`lenses: [...]`).
+ *  The active lens decides ordering, which bullets show first, the accent
+ *  colour, and which résumé PDF the download buttons serve.
+ *  Share a tailored link with `?for=<slug>`, e.g. `?for=software-engineer`.
  * ─────────────────────────────────────────────────────────────────────────
  */
 
+export type Lens = 'ai' | 'ml' | 'ds' | 'swe';
+export const LENS_ORDER: Lens[] = ['ai', 'ml', 'ds', 'swe'];
+const ALL: Lens[] = LENS_ORDER;
+
+export type Metric = { value: string; label: string; source?: string };
+
+export type LensInfo = {
+  id: Lens;
+  slug: string; // used in the shareable URL: ?for=<slug>
+  label: string; // "AI Engineer"
+  short: string; // compact label for small screens
+  roles: string[]; // phrases cycled by the hero typewriter
+  summary: string;
+  resumeUrl: string;
+  resumeFile: string;
+  metrics: Metric[]; // impact band under the hero
+};
+
+export const lenses: Record<Lens, LensInfo> = {
+  ai: {
+    id: 'ai',
+    slug: 'ai-engineer',
+    label: 'AI Engineer',
+    short: 'AI Eng',
+    roles: ['AI Engineer', 'builds agentic RAG', 'ships LLM systems to prod'],
+    summary:
+      'AI/ML engineer building RAG pipelines, multi-agent systems, and fine-tuned LLMs at production scale — from retrieval that cut lookups from minutes to seconds, to grading automation that saves 20 hours every week.',
+    resumeUrl: '/resumes/Akshar_Patel_Resume_AI_Engineer.pdf',
+    resumeFile: 'Akshar_Patel_Resume_AI_Engineer.pdf',
+    metrics: [
+      { value: '98.0%', label: 'app-routing accuracy, up from 88.9%', source: 'Indiana University' },
+      { value: '<25s', label: 'compliance lookups, down from 5–10 min', source: 'Hitachi' },
+      { value: '20hrs', label: 'saved every week by an AI autograder', source: 'Indiana University' },
+      { value: '98%', label: 'lecture-first source ranking, up from 34%', source: 'EduPilot' },
+    ],
+  },
+  ml: {
+    id: 'ml',
+    slug: 'ml-engineer',
+    label: 'ML Engineer',
+    short: 'ML Eng',
+    roles: ['ML Engineer', 'fine-tunes transformers', 'trains vision models on GPUs'],
+    summary:
+      'ML engineer who takes models from notebook to production — fine-tuning RoBERTa with LoRA on GPU clusters, building multimodal text-image models, and hardening retrieval systems with caching, circuit breakers, and fallbacks.',
+    resumeUrl: '/resumes/Akshar_Patel_Resume_ML_Engineer.pdf',
+    resumeFile: 'Akshar_Patel_Resume_ML_Engineer.pdf',
+    metrics: [
+      { value: '+9', label: 'macro-F1 points over classical baselines', source: 'IU Research' },
+      { value: '0.82', label: 'ROC-AUC, multimodal CNN + ViT', source: 'IU Research' },
+      { value: '98.0%', label: 'query-routing accuracy, up from 88.9%', source: 'Indiana University' },
+      { value: '97%', label: 'accuracy, 4-CNN retinopathy ensemble', source: 'Project' },
+    ],
+  },
+  ds: {
+    id: 'ds',
+    slug: 'data-scientist',
+    label: 'Data Scientist',
+    short: 'Data Sci',
+    roles: ['Data Scientist', 'turns data into decisions', 'models demand at scale'],
+    summary:
+      'Data scientist who turns messy operational data into decisions — modeling demand across 42,000+ material-plant pairs to surface up to $23.5M in potential savings, and building rigorous, cross-validated NLP and vision models.',
+    resumeUrl: '/resumes/Akshar_Patel_Resume_Data_Scientist.pdf',
+    resumeFile: 'Akshar_Patel_Resume_Data_Scientist.pdf',
+    metrics: [
+      { value: '$23.5M', label: 'potential safety-stock savings identified', source: 'Hitachi' },
+      { value: '42,000+', label: 'material-plant pairs modeled', source: 'Hitachi' },
+      { value: '+9', label: 'macro-F1 points via RoBERTa fine-tuning', source: 'IU Research' },
+      { value: '97%', label: 'precision on spam detection (94% recall)', source: 'ScaleCapacity' },
+    ],
+  },
+  swe: {
+    id: 'swe',
+    slug: 'software-engineer',
+    label: 'Software Engineer',
+    short: 'SWE',
+    roles: ['Software Engineer', 'builds fault-tolerant APIs', 'ships tested, CI-backed code'],
+    summary:
+      'Software engineer who builds reliable, well-tested backend and full-stack systems — distributed LLM routing at 800 req/s, fault-tolerant APIs with circuit breakers, and CI/CD-backed deployments on AWS and Azure.',
+    resumeUrl: '/resumes/Akshar_Patel_Resume_Software_Engineer.pdf',
+    resumeFile: 'Akshar_Patel_Resume_Software_Engineer.pdf',
+    metrics: [
+      { value: '800', label: 'req/s at 24ms P95 latency', source: 'AdaptiveRoute' },
+      { value: '206', label: 'automated tests · 91% coverage', source: 'AdaptiveRoute' },
+      { value: '31ms', label: 'API responses with caching + failover', source: 'Indiana University' },
+      { value: '50+', label: 'monthly active users after rollout', source: 'Hitachi' },
+    ],
+  },
+};
+
 export const profile = {
   name: 'Akshar Patel',
-  // Short roles cycled in the hero typewriter effect
-  roles: ['AI/ML Engineer', 'Data Science Enthusiast'],
-  tagline:
-    "I build LLM agents, RAG pipelines, and ML systems that ship to production. MS Data Science student at Indiana University (4.0 GPA), currently an AI Engineering Intern at Hitachi (HGAP).",
+  firstName: 'Akshar',
+  lastName: 'Patel',
   location: 'Bloomington, IN, USA',
   email: 'patelakshar1104@gmail.com',
   phone: '+1 (224) 224-1987',
-  resumeUrl: '/resume.pdf', // served from /public/resume.pdf
-  available: true, // shows the "Open to opportunities" badge
+  status: 'Open to full-time roles · May 2027',
+  now: 'AI Engineer @ Indiana University',
+  available: true, // shows the "Open to …" badge
   // Photo lives at /public/profile.jpg (save your image there with that exact name).
   avatarUrl: '/profile.jpg',
 };
@@ -31,182 +125,521 @@ export const socials = {
 export const about = {
   // 2–3 short paragraphs. Keep it human and specific.
   paragraphs: [
-    "I'm an AI/ML engineer and MS Data Science student at Indiana University Bloomington (4.0 GPA), focused on large language models, multi-agent systems, RAG, and applied deep learning — and on shipping them where they create real value.",
-    "Right now I'm an AI Engineering Intern at Hitachi Global Air Power, architecting a multi-agent Copilot Studio assistant that orchestrates 5 RAG agents over governed Snowflake data via MCP, deployed to Microsoft Teams for 60+ users. Alongside that I work as an ML Engineer and Research Assistant at IU — building the query router behind One.IU and a Canvas-integrated LLM autograder — with prior roles building production RAG systems and ML pipelines at Business Optima and Scale Capacity.",
-    "I care about clean experiments, reproducible pipelines, and writing code other people can build on. Outside of work I enjoy reading ML papers and exploring how agents can make everyday tools smarter.",
+    "I'm an AI/ML engineer and MS Data Science student at Indiana University Bloomington (4.0 GPA). I care most about the parts of AI that make it dependable — retrieval, routing, evaluation, and reliability — the work that turns a promising demo into something people use every day.",
+    'Right now I\'m a part-time AI Engineer at IU, where my routing system sends questions to the right one of 33 university applications with 98.0% accuracy. This summer at Hitachi Global Air Power I shipped a RAG assistant in Microsoft Teams that cut compliance lookups from minutes to seconds, and modeled demand across 42,000+ material-plant pairs to surface up to $23.5M in potential savings.',
+    "Before that: mental-health NLP and vision research on IU's Big Red 200 GPUs, production RAG APIs at Business Optima, NLP at ScaleCapacity, and two Springer-published papers on medical imaging. I'm looking for full-time roles starting May 2027.",
   ],
   // Quick facts shown as a small stat row
   stats: [
     { label: 'MS GPA', value: '4.0' },
     { label: 'Hands-on AI/ML (yrs)', value: '2+' },
     { label: 'AI/ML roles held', value: '5' },
+    { label: 'Springer publications', value: '2' },
   ],
 };
 
-// Grouped so the Skills section can render tidy categories.
-export const skills: { category: string; items: string[] }[] = [
+// ── Skills ────────────────────────────────────────────────────────────────
+export type SkillGroup = { id: string; category: string; lenses: Lens[]; items: string[] };
+
+export const skills: SkillGroup[] = [
   {
-    category: 'Languages & ML',
-    items: ['Python', 'SQL', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'Hugging Face'],
-  },
-  {
-    category: 'LLM & Agents',
+    id: 'llm',
+    category: 'LLM Systems & Agents',
+    lenses: ['ai', 'ml'],
     items: [
       'RAG',
+      'LangChain',
+      'LangGraph',
       'Multi-agent orchestration',
-      'MCP (Model Context Protocol)',
-      'LoRA fine-tuning',
-      'LLM evaluation',
+      'Model Context Protocol (MCP)',
+      'Prompt Engineering',
+      'LLM Evaluation',
       'Copilot Studio',
+      'Azure AI Search',
+      'Snowflake Cortex Analyst',
+      'Power Automate',
       'n8n',
     ],
   },
   {
-    category: 'Databases & Vector Stores',
-    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Snowflake', 'FAISS', 'Pinecone'],
+    id: 'retrieval',
+    category: 'Retrieval & Vector Search',
+    lenses: ['ai', 'ml'],
+    items: ['Hybrid Search', 'BM25', 'Rank Fusion', 'Cross-Encoder Reranking', 'Embeddings', 'pgvector', 'FAISS', 'Pinecone'],
   },
   {
-    category: 'Frameworks & APIs',
-    items: ['FastAPI', 'Flask', 'REST APIs', 'LangChain'],
+    id: 'ml',
+    category: 'Machine Learning & Deep Learning',
+    lenses: ['ml', 'ds', 'ai'],
+    items: [
+      'PyTorch',
+      'TensorFlow',
+      'Keras',
+      'scikit-learn',
+      'Hugging Face',
+      'XGBoost',
+      'LightGBM',
+      'LoRA Fine-tuning',
+      'RoBERTa',
+      'Vision Transformers',
+      'CNNs',
+      'Transfer Learning',
+    ],
   },
   {
+    id: 'data',
+    category: 'Data, Statistics & Analytics',
+    lenses: ['ds', 'ml'],
+    items: [
+      'Pandas',
+      'NumPy',
+      'PySpark',
+      'SQL',
+      'EDA',
+      'Hypothesis Testing',
+      'Statistical Inference',
+      'Cross-Validation',
+      'Feature Engineering',
+      'Error Analysis',
+      'Matplotlib',
+      'Seaborn',
+    ],
+  },
+  {
+    id: 'lang',
+    category: 'Languages',
+    lenses: ['swe'],
+    items: ['Python', 'Java', 'C#', 'TypeScript', 'JavaScript', 'SQL', 'C++'],
+  },
+  {
+    id: 'backend',
+    category: 'Backend & Frameworks',
+    lenses: ['swe', 'ai'],
+    items: ['FastAPI', 'Flask', 'Spring Boot', 'ASP.NET Core', 'React', 'Next.js', 'Node.js', 'Express', 'Celery'],
+  },
+  {
+    id: 'db',
+    category: 'Databases',
+    lenses: ['swe', 'ds'],
+    items: ['PostgreSQL', 'SQL Server', 'Azure SQL', 'Snowflake', 'MongoDB', 'Redis', 'MySQL', 'SQLite'],
+  },
+  {
+    id: 'cloud',
     category: 'Cloud & DevOps',
-    items: ['AWS (EC2, S3, ECR)', 'Microsoft Azure', 'Docker', 'Git', 'GitHub Actions', 'Power Automate'],
+    lenses: ['swe', 'ai'],
+    items: [
+      'AWS (EC2, ECR, ECS Fargate, RDS, ElastiCache, S3)',
+      'Azure (App Service)',
+      'Docker',
+      'Terraform',
+      'GitHub Actions',
+      'OpenTelemetry',
+      'Prometheus',
+      'Linux',
+      'Git',
+    ],
   },
   {
-    category: 'Data & Visualization',
-    items: ['NumPy', 'Pandas', 'PySpark', 'Matplotlib', 'Seaborn', 'Plotly', 'Streamlit'],
+    id: 'practice',
+    category: 'Engineering Practices',
+    lenses: ['swe'],
+    items: [
+      'System Design',
+      'Distributed Systems',
+      'REST APIs',
+      'Data Structures & Algorithms',
+      'OOP',
+      'CI/CD',
+      'Unit & Integration Testing',
+      'OIDC SSO · JWT · RBAC',
+    ],
   },
 ];
 
+// ── Experience ────────────────────────────────────────────────────────────
+export type Highlight = { text: string; lenses: Lens[] };
+export type TaggedMetric = Metric & { lenses: Lens[] };
+
 export type Experience = {
+  id: string;
   role: string;
+  /** Optional per-lens title, mirroring how each role-specific résumé labels it. */
+  roleByLens?: Partial<Record<Lens, string>>;
   company: string;
+  location: string;
   period: string;
+  current?: boolean;
   type: 'Full-time' | 'Internship' | 'Part-time';
   description: string;
-  highlights: string[];
+  metrics: TaggedMetric[];
+  highlights: Highlight[];
   tech: string[];
 };
 
 export const experience: Experience[] = [
   {
+    id: 'iu-ai',
+    role: 'AI Engineer',
+    roleByLens: { swe: 'Software Engineer' },
+    company: 'Indiana University Bloomington',
+    location: 'Bloomington, IN',
+    period: 'Oct 2025 — Present',
+    current: true,
+    type: 'Part-time',
+    description:
+      "Building the routing, retrieval, and automation layer behind IU's student-facing AI tools — from app discovery to grading to analytics.",
+    metrics: [
+      { value: '98.0%', label: 'routing accuracy (from 88.9%)', lenses: ALL },
+      { value: '31ms', label: 'responses w/ caching + failover', lenses: ['ai', 'ml', 'swe'] },
+      { value: '20hrs', label: 'saved weekly', lenses: ['ai'] },
+      { value: '94%', label: 'top-3 coverage in LLM outages', lenses: ['ml', 'swe'] },
+      { value: '2.2s', label: 'P95 Text-to-SQL latency', lenses: ['ds'] },
+      { value: '33', label: 'university apps routed', lenses: ['ds'] },
+    ],
+    highlights: [
+      {
+        text: 'Improved app-routing accuracy from 88.9% to 98.0% across 33 university applications using LangChain, hybrid retrieval (BM25 + embeddings), and constrained LLM-based routing.',
+        lenses: ['ai', 'ml', 'ds'],
+      },
+      {
+        text: 'Engineered a full-stack application discovery platform with React, FastAPI, C#/ASP.NET Core, and SQL Server, lifting routing accuracy from 88.9% to 98.0% across 33 IU applications.',
+        lenses: ['swe'],
+      },
+      {
+        text: 'Built fault-tolerant routing workflows with LangGraph, FastAPI caching, circuit breakers, and retrieval-based failover — 31 ms responses and 94% top-3 coverage during simulated LLM outages.',
+        lenses: ['ai', 'ml', 'swe'],
+      },
+      {
+        text: 'Saved 20 hours weekly with an AI autograder (Flask + Azure App Service) that evaluates 500–600 Canvas submissions against instructor-defined rubrics.',
+        lenses: ['ai'],
+      },
+      {
+        text: 'Created a Text-to-SQL analytics prototype that lets dining managers query operational data in natural language — structured LLM interpretation, validated SQL generation, and access controls at 2.2 s P95 model latency.',
+        lenses: ['ai', 'ds'],
+      },
+      {
+        text: 'Built a secure IT ticket-routing prototype using FastAPI, hybrid search (BM25 + semantic retrieval), and ServiceNow REST APIs; enforced OIDC SSO, JWT validation, and RBAC.',
+        lenses: ['swe'],
+      },
+      {
+        text: 'Automated unit and integration testing with GitHub Actions CI to catch defects before deployment.',
+        lenses: ['swe'],
+      },
+    ],
+    tech: ['LangChain', 'LangGraph', 'FastAPI', 'React', 'ASP.NET Core', 'SQL Server', 'Azure App Service', 'GitHub Actions'],
+  },
+  {
+    id: 'hitachi',
     role: 'AI Engineering Intern',
     company: 'Hitachi Global Air Power',
-    period: 'May 2026 — Present',
+    location: 'Michigan City, IN',
+    period: 'May 2026 — Aug 2026',
     type: 'Internship',
     description:
-      'Architecting a multi-agent enterprise AI assistant deployed on Microsoft Teams, grounded on governed Snowflake data via MCP, replacing manual document search for 60+ users.',
-    highlights: [
-      'Architected a multi-agent AI assistant in Microsoft Copilot Studio that replaced manual document search, orchestrating 5 RAG agents via a supervisor-worker pattern with guardrails; deployed on Teams to 60 users across 5 departments.',
-      'Integrated Snowflake through a managed MCP (Model Context Protocol) server, exposing Cortex Search and Cortex Analyst as agent tools for governed, real-time retrieval over structured and unstructured data.',
-      'Built a human-in-the-loop escalation pipeline in Power Automate, routing unanswered queries to subject-matter experts through Teams adaptive cards and SharePoint with automated email notifications, resolving 50+ queries at a 3-hour average turnaround.',
+      'Shipped an enterprise AI assistant in Microsoft Teams and ran the inventory analytics behind a multi-million-dollar savings opportunity.',
+    metrics: [
+      { value: '<25s', label: 'lookups (from 5–10 min)', lenses: ['ai', 'ml', 'swe'] },
+      { value: '$23.5M', label: 'potential savings identified', lenses: ['ds', 'ml'] },
+      { value: '50+', label: 'monthly active users', lenses: ['ai', 'swe'] },
+      { value: '42K+', label: 'material-plant pairs modeled', lenses: ['ds'] },
+      { value: '10', label: 'SAP tables exposed via MCP', lenses: ['ai'] },
     ],
-    tech: ['Copilot Studio', 'Multi-Agent Systems', 'Snowflake', 'MCP', 'Power Automate', 'Microsoft Teams'],
+    highlights: [
+      {
+        text: 'Cut engineering and compliance information retrieval from 5–10 minutes to under 25 seconds by deploying a RAG assistant in Microsoft Teams using Copilot Studio and Azure AI Search.',
+        lenses: ['ai', 'ml', 'swe'],
+      },
+      {
+        text: 'Architected a multi-agent system connecting departmental agents to cross-reference engineering drawings and country-specific regulations for compliance reviews.',
+        lenses: ['ai'],
+      },
+      {
+        text: 'Enabled natural-language ERP analytics by integrating Snowflake Cortex Analyst through MCP across 10 SAP-derived tables, with Power Automate approval workflows for human review.',
+        lenses: ['ai', 'ds', 'swe'],
+      },
+      {
+        text: 'Identified up to $23.5M in potential safety-stock savings by modeling material demand across 42,000+ material-plant pairs to evaluate inventory optimization opportunities.',
+        lenses: ['ds', 'ml'],
+      },
+      {
+        text: 'Raised inventory data quality across 16 Azure SQL tables — correcting negative demand values and duplicate weekly records, and investigating forecast-driven demand discrepancies.',
+        lenses: ['ds', 'ml'],
+      },
+      {
+        text: 'Rolled the assistant out to ~100 employees across 5 departments, reaching 50+ monthly active users; ran training sessions and presented results to executives.',
+        lenses: ['ai', 'swe'],
+      },
+    ],
+    tech: ['Copilot Studio', 'Azure AI Search', 'Snowflake Cortex Analyst', 'MCP', 'Power Automate', 'Azure SQL', 'Microsoft Teams'],
   },
   {
+    id: 'iu-ra',
     role: 'Research Assistant',
     company: 'Indiana University Bloomington',
+    location: 'Bloomington, IN',
     period: 'Jan 2026 — May 2026',
     type: 'Part-time',
-    description:
-      'Researching multimodal deep learning for mental-health classification on large-scale datasets.',
-    highlights: [
-      'Built a mental-health NLP classification pipeline with stratified 5-fold cross-validation and macro-averaged metrics across 700K+ samples for balanced evaluation across underrepresented classes.',
-      'Fine-tuned RoBERTa-base/large (125M–355M params) with domain-adaptive pretraining and LoRA on Big Red 200 GPUs, improving macro-F1 by 9 points over LogReg, SVM, and LightGBM baselines.',
-      'Trained end-to-end CNN and Vision Transformer models (ResNet, EfficientNet, ViT) in PyTorch on 15K+ images with focal loss and staged fine-tuning to reach 0.82 ROC-AUC.',
-      'Designed a multimodal vision-language architecture fusing RoBERTa and ViT features via cross-modal fusion for robustness beyond single-modality models.',
+    description: 'Researched NLP and multimodal deep learning for mental-health classification on large-scale social-media data.',
+    metrics: [
+      { value: '+9', label: 'macro-F1 points', lenses: ALL },
+      { value: '0.82', label: 'ROC-AUC (multimodal)', lenses: ALL },
+      { value: '700K', label: 'Reddit posts', lenses: ALL },
     ],
-    tech: ['PyTorch', 'RoBERTa', 'LoRA', 'Vision Transformers', 'Hugging Face'],
+    highlights: [
+      {
+        text: 'Fine-tuned RoBERTa on 700K Reddit posts using domain-adaptive pretraining and LoRA on Big Red 200 GPUs, improving mental-health classification macro-F1 by 9 points over Logistic Regression, SVM, and LightGBM baselines.',
+        lenses: ['ai', 'ml', 'ds'],
+      },
+      {
+        text: 'Built the end-to-end NLP pipeline — preprocessing, feature engineering, class balancing, stratified cross-validation, and structured error analysis.',
+        lenses: ['ml', 'ds'],
+      },
+      {
+        text: 'Developed a multimodal text-image fusion model with CNNs and Vision Transformers in PyTorch, reaching 0.82 ROC-AUC on 15K+ Twitter images.',
+        lenses: ['ai', 'ml', 'ds'],
+      },
+    ],
+    tech: ['PyTorch', 'RoBERTa', 'LoRA', 'Vision Transformers', 'Hugging Face', 'Big Red 200 HPC'],
   },
   {
-    role: 'ML Engineer',
-    company: 'Indiana University Bloomington',
-    period: 'Oct 2025 — Present',
-    type: 'Part-time',
-    description:
-      'Building LLM-powered routing and auto-grading systems that power Indiana University\'s student-facing AI tools.',
-    highlights: [
-      "Engineered a query-routing system for Indiana University's One.IU portal, mapping user queries to a closed catalog of 33 applications at 98.6% accuracy, eliminating hallucinated routes by design.",
-      'Implemented a hybrid routing pipeline combining embedding search (all-MiniLM-L6-v2), fuzzy matching, and an LLM tiebreaker, reducing inference cost through a 3-stage validation cascade.',
-      'Deployed a REST API on Azure App Service that fetches and serves live IU dining data; adopted by the ChatAIU team as an agent tool, closing a live-data gap in the university\'s AI assistant.',
-      'Developed a Flask-based LLM autograding platform integrated with Canvas LMS via OAuth2, automatically retrieving submissions and grading against faculty rubrics using a schema-validated LLM agent with faculty review before Excel export.',
-    ],
-    tech: ['Python', 'Embeddings', 'Azure App Service', 'Flask', 'Canvas LMS', 'LLM Agents'],
-  },
-  {
-    role: 'AI Developer',
+    id: 'business-optima',
+    role: 'AI Developer Intern',
     company: 'Business Optima',
+    location: 'San Francisco, CA (Remote)',
     period: 'Oct 2024 — Feb 2025',
-    type: 'Full-time',
-    description:
-      'Architected and shipped production-grade RAG systems and full-stack AI apps for healthcare and legal domains.',
-    highlights: [
-      'Designed a multi-stage RAG architecture — query expansion + normalization → hybrid retrieval (dense FAISS embeddings + BM25 sparse search) → cross-encoder reranking → grounded response generation — with semantic chunking and metadata tagging across 500+ healthcare/legal documents.',
-      'Tuned the retrieval stack to ~250ms query latency while lifting answer relevance by reranking top-k candidates before generation, reducing hallucinations on out-of-scope queries.',
-      'Reduced repeat-query LLM overhead by ~60% with a Flask + MongoDB conversational memory layer, benchmarked via cache-hit rates before and after deployment.',
-      'Containerized and deployed the full-stack app on AWS (EC2, S3, ECR) using Docker and GitHub Actions CI/CD.',
+    type: 'Internship',
+    description: 'Built production document-search and RAG services for healthcare and legal clients.',
+    metrics: [
+      { value: '250ms', label: 'retrieval latency', lenses: ALL },
+      { value: '60%', label: 'fewer repeat lookups', lenses: ALL },
+      { value: '500+', label: 'documents indexed', lenses: ALL },
     ],
-    tech: ['RAG', 'Hybrid Search', 'Reranking', 'FAISS', 'Flask', 'MongoDB', 'AWS', 'Docker'],
+    highlights: [
+      {
+        text: 'Developed Flask-based document search APIs for healthcare and legal clients, indexing 500+ files with FAISS to achieve 250 ms retrieval latency.',
+        lenses: ALL,
+      },
+      {
+        text: 'Designed hybrid retrieval (dense FAISS embeddings + BM25) with reranking, semantic chunking, and metadata tagging to ground answers and reduce hallucinations on out-of-scope queries.',
+        lenses: ['ai', 'ml'],
+      },
+      {
+        text: 'Reduced repeated context lookups by 60% using a MongoDB-backed conversation memory layer.',
+        lenses: ['ai', 'swe'],
+      },
+      {
+        text: 'Containerized services with Docker and automated deployments to AWS EC2, ECR, and S3 with GitHub Actions CI/CD.',
+        lenses: ['ai', 'swe'],
+      },
+    ],
+    tech: ['Flask', 'FAISS', 'BM25', 'MongoDB', 'Docker', 'AWS', 'GitHub Actions'],
   },
   {
+    id: 'scalecapacity',
     role: 'Data Science Intern',
-    company: 'Scale Capacity',
+    company: 'ScaleCapacity',
+    location: 'Los Angeles, CA (Remote)',
     period: 'Jun 2024 — Aug 2024',
     type: 'Internship',
-    description:
-      'Built an NLP spam-detection system and ran large-scale exploratory data analysis.',
-    highlights: [
-      'Benchmarked Naive Bayes, Logistic Regression, SVM, Random Forest, and ensemble classifiers on 50K+ TF-IDF-vectorized records for spam detection, achieving 97% precision and 96% recall on imbalanced data.',
-      'Conducted statistical EDA on 50K+ data points with SQL, Pandas, PySpark, Matplotlib, and Seaborn to analyze class imbalance and text anomalies.',
-      'Selected the final model on precision–recall trade-offs after benchmarking across 5+ classifier families on unstructured email/SMS data.',
+    description: 'Built an NLP spam-detection system and ran large-scale exploratory analysis on unstructured text.',
+    metrics: [
+      { value: '97%', label: 'precision', lenses: ALL },
+      { value: '94%', label: 'recall', lenses: ALL },
+      { value: '50K+', label: 'text records analyzed', lenses: ALL },
     ],
-    tech: ['Python', 'NLP', 'TF-IDF', 'PySpark', 'PostgreSQL', 'scikit-learn'],
+    highlights: [
+      {
+        text: 'Built an end-to-end email/SMS spam-detection pipeline with NLP preprocessing, TF-IDF feature engineering, and PostgreSQL, reaching 97% precision and 94% recall.',
+        lenses: ALL,
+      },
+      {
+        text: 'Analyzed 50K+ text records with SQL, Pandas, and NumPy to diagnose class imbalance and feature sparsity.',
+        lenses: ['ds', 'ml'],
+      },
+      {
+        text: 'Benchmarked 5+ classifiers (Naive Bayes, Logistic Regression, SVM, Random Forest, ensembles) using stratified cross-validation and hyperparameter tuning.',
+        lenses: ['ds', 'ml', 'ai'],
+      },
+    ],
+    tech: ['Python', 'NLP', 'TF-IDF', 'scikit-learn', 'PostgreSQL', 'Pandas'],
   },
 ];
 
+// ── Projects ──────────────────────────────────────────────────────────────
 export type Project = {
+  id: string;
   title: string;
-  description: string;
-  tags: string[];
+  subtitle: string;
+  year: string;
+  summary: string;
+  /** Architecture steps, rendered as an animated pipeline diagram. */
+  pipeline: string[];
+  metrics?: Metric[];
+  highlights: string[];
+  stack: string[];
+  lenses: Lens[];
   github?: string;
+  githubLabel?: string;
   demo?: string;
-  featured?: boolean;
+  note?: string;
 };
 
 export const projects: Project[] = [
   {
-    title: 'EduPilot — Multi-Agent, Source-Grounded RAG System',
-    description:
-      'A 7-stage multi-agent RAG pipeline (FastAPI, Pinecone, Groq Llama 3.3 70B) with hybrid semantic and BM25 retrieval fused via Reciprocal Rank Fusion, inline source citations, and LLM-as-judge verification. Evaluated with a 50-case, 8-metric suite spanning faithfulness, citation accuracy, and adversarial hallucination tests — quantifying a 3.7× citation-accuracy gap between 70B and 8B models.',
-    tags: ['Multi-Agent', 'RAG', 'Hybrid Search', 'Reranking', 'Pinecone', 'FastAPI', 'Groq Llama 3.3 70B'],
+    id: 'adaptiveroute',
+    title: 'AdaptiveRoute',
+    subtitle: 'Distributed LLM Routing Platform',
+    year: '2026',
+    summary:
+      'An adaptive router that sends each request to the best of 5 specialized LLM agents — scoring semantic similarity, historical success, latency, cost, and load — with a reproducible benchmark of four routing strategies.',
+    pipeline: ['Request', 'Score: similarity · history · latency · cost · load', '5 specialist agents', 'Retry · failover · idempotency', 'Response'],
+    metrics: [
+      { value: '800', label: 'req/s' },
+      { value: '24ms', label: 'P95 latency' },
+      { value: '206', label: 'tests · 91% cov' },
+      { value: '43×', label: 'faster embed routing' },
+    ],
+    highlights: [
+      'Fault-tolerant async execution with retries, failover, idempotency keys, and rate limiting.',
+      'Benchmarked 4 routing strategies across 150 tasks and 900 LLM calls — 94% task success with LLM routing.',
+      'Deployed on AWS ECS Fargate, RDS, and ElastiCache with Terraform, GitHub Actions CI/CD, and OpenTelemetry/Prometheus monitoring.',
+    ],
+    stack: ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'Terraform', 'AWS ECS Fargate', 'OpenTelemetry', 'Prometheus'],
+    lenses: ['swe', 'ai'],
+    github: 'https://github.com/Akshar106/adaptiveroute',
+  },
+  {
+    id: 'edupilot',
+    title: 'EduPilot',
+    subtitle: 'Agentic RAG Tutor for University Courses',
+    year: '2026',
+    summary:
+      'An AI tutor that answers from 3 graduate courses (58 lecture decks, 6.7K chunks) with page-level citations — a LangGraph agent with query routing, parallel retrieval, and answer verification.',
+    pipeline: ['Student question', 'LangGraph router', 'Parallel hybrid retrieval (BM25 + pgvector)', 'Rank fusion → cross-encoder', 'Verified, cited answer'],
+    metrics: [
+      { value: '98%', label: 'lecture-first ranking' },
+      { value: '34%', label: 'baseline ranking' },
+      { value: '8–16s', label: 'responses (was 40s)' },
+      { value: '2×', label: 'request capacity' },
+    ],
+    highlights: [
+      'Raised lecture-first source ranking from 34% to 98% across 44 queries with hybrid retrieval while maintaining keyword recall.',
+      'Cut response time 60–80% (40s → 8–16s) and doubled request capacity by optimizing LLM routing, local grounding, and FastAPI performance.',
+      'v1 shipped a 7-stage multi-agent pipeline with an LLM-as-judge eval suite (50 cases, 8 metrics) that quantified a 3.7× citation-accuracy gap between 70B and 8B models.',
+    ],
+    stack: ['LangGraph', 'FastAPI', 'pgvector', 'Redis', 'Next.js', 'Docker'],
+    lenses: ['ai', 'ml', 'ds'],
     github:
       'https://github.com/Akshar106/EduPilot-A-Multi-Agent-Source-Grounded-Educational-AI-System-for-Adaptive-and-Cross-Domain-Learning',
-    featured: true,
+    githubLabel: 'v1 source',
+    note: 'v2 source is private — happy to walk through it.',
   },
   {
-    title: 'IntelliSphere — Domain-Specific RAG Conversational AI',
-    description:
-      'A domain-specific RAG assistant for healthcare and legal document QA (Flask, LangChain, FAISS, Gemini) with recursive chunking, metadata-tagged indexing, and MongoDB-backed multi-session conversation memory. Containerized with Docker and shipped via GitHub Actions CI/CD, building images to Amazon ECR and auto-deploying to EC2 through a self-hosted runner, with FAISS indexes synced from S3 at startup.',
-    tags: ['RAG', 'LangChain', 'FAISS', 'Gemini', 'Flask', 'MongoDB', 'Docker', 'CI/CD'],
+    id: 'bloomington-bus',
+    title: 'Bloomington Bus',
+    subtitle: 'Real-Time Transit Tracking Platform',
+    year: '2026',
+    summary:
+      'Live Bloomington Transit arrivals plus how late each bus usually runs — a full-stack, unofficial student project for IU riders.',
+    pipeline: ['Live transit feed', 'Spring Scheduler · every 30s', 'PostgreSQL history', 'Spring Boot REST API', 'React + TypeScript UI'],
+    metrics: [
+      { value: '30s', label: 'ingest cadence' },
+      { value: '28d', label: 'delay history' },
+    ],
+    highlights: [
+      'React + TypeScript frontend on Spring Boot REST APIs, with live arrivals and up to 28 days of historical delay data.',
+      'Spring Scheduler ingestion pipeline writes updates every 30 seconds into PostgreSQL, covered by JUnit/Mockito tests and GitHub Actions CI.',
+    ],
+    stack: ['Java', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'JUnit', 'GitHub Actions'],
+    lenses: ['swe'],
+    github: 'https://github.com/Akshar106/bloomington-bus',
+  },
+  {
+    id: 'diabetic-retinopathy',
+    title: 'Diabetic Retinopathy Detection',
+    subtitle: 'Ensemble CNN for Medical Imaging',
+    year: '2025',
+    summary:
+      'Multi-class retinopathy grading from fundus images and video with an ensemble of four CNNs, served through a Flask + MongoDB inference app.',
+    pipeline: ['Fundus image / video', 'Augmentation + weighted loss', 'DenseNet · ResNet · Xception · InceptionV3', 'Ensemble → severity grade'],
+    metrics: [
+      { value: '97%', label: 'accuracy' },
+      { value: '95%', label: 'sensitivity, high-risk' },
+      { value: '+8%', label: 'minority-class F1' },
+    ],
+    highlights: [
+      'Tackled class imbalance with data augmentation, weighted loss functions, and class-wise error analysis.',
+      'Built a Flask + MongoDB inference application supporting both image and video analysis.',
+    ],
+    stack: ['Python', 'TensorFlow', 'Keras', 'scikit-learn', 'Flask', 'MongoDB'],
+    lenses: ['ml', 'ds'],
+    github: 'https://github.com/Akshar106/Diabetic-Retinopathy-Blindness-Detection-and-Staging',
+  },
+  {
+    id: 'intellisphere',
+    title: 'IntelliSphere',
+    subtitle: 'Domain-Specific RAG Conversational AI',
+    year: '2025',
+    summary:
+      'A RAG assistant for healthcare and legal document QA with recursive chunking, metadata-tagged indexing, and MongoDB-backed multi-session memory — shipped with real CI/CD.',
+    pipeline: ['Documents', 'Recursive chunking + metadata', 'FAISS index (synced from S3)', 'Gemini + session memory', 'Grounded answer'],
+    highlights: [
+      'Containerized with Docker; GitHub Actions builds images to Amazon ECR and auto-deploys to EC2 through a self-hosted runner.',
+    ],
+    stack: ['Flask', 'LangChain', 'FAISS', 'Gemini', 'MongoDB', 'Docker', 'AWS'],
+    lenses: ['ai'],
     github: 'https://github.com/Akshar106/IntelliSphere-Domain-Specific-RAG-Conversational-AI-',
-    featured: true,
   },
-  {
-    title: 'Diabetic Retinopathy Detection System',
-    description:
-      'Production medical-AI system: an ensemble CNN (DenseNet, ResNet, Xception, InceptionV3) for multi-class retinopathy detection — 97% accuracy and 95% sensitivity on rare high-risk grades. Tackled class imbalance with augmentation and weighted loss (+8% minority-class F1), deployed via a Flask + MongoDB web app supporting image and video input.',
-    tags: ['CNN', 'PyTorch', 'Medical AI', 'Flask', 'MongoDB'],
-    github: 'https://github.com/Akshar106',
-    featured: true,
-  },
-  // Add more projects here as you build them — copy the shape above.
 ];
 
+/** Project order per lens — the first one becomes the large featured card. */
+export const projectOrder: Record<Lens, string[]> = {
+  ai: ['edupilot', 'adaptiveroute', 'intellisphere', 'diabetic-retinopathy', 'bloomington-bus'],
+  ml: ['diabetic-retinopathy', 'edupilot', 'adaptiveroute', 'intellisphere', 'bloomington-bus'],
+  ds: ['diabetic-retinopathy', 'edupilot', 'intellisphere', 'adaptiveroute', 'bloomington-bus'],
+  swe: ['adaptiveroute', 'bloomington-bus', 'edupilot', 'intellisphere', 'diabetic-retinopathy'],
+};
+
+// ── Publications ──────────────────────────────────────────────────────────
+export type Publication = {
+  title: string;
+  authors: string;
+  venue: string;
+  publisher: string;
+  year: string;
+  href: string;
+};
+
+const springerSearch = (title: string) =>
+  `https://link.springer.com/search?query=${encodeURIComponent(title)}`;
+
+export const publications: Publication[] = [
+  {
+    title:
+      'Enhanced Brain Tumor Classification Using Transfer Learning: A Comparative Analysis of Pre-trained CNN Models on MRI Images',
+    authors: 'Patel, A., Shah, K., Yadav, H. N.',
+    venue: 'ICDSA 2024',
+    publisher: 'Springer LNNS, Vol. 1263',
+    year: '2025',
+    href: springerSearch('Enhanced Brain Tumor Classification Using Transfer Learning'),
+  },
+  {
+    title: 'Fine-Tuning Deep Learning Model Using Transfer Learning for Pneumonia Diagnosis',
+    authors: 'Shah, K., Patel, A., Yadav, H.',
+    venue: 'ICT4SD 2024',
+    publisher: 'Springer LNNS, Vol. 1159',
+    year: '2025',
+    href: springerSearch('Fine-Tuning Deep Learning Model Using Transfer Learning for Pneumonia Diagnosis'),
+  },
+];
+
+// ── Education ─────────────────────────────────────────────────────────────
 export type Education = {
   degree: string;
   school: string;
   period: string;
+  gpa: string;
+  location: string;
   details: string;
 };
 
@@ -214,14 +647,17 @@ export const education: Education[] = [
   {
     degree: 'M.S. in Data Science',
     school: 'Indiana University Bloomington',
-    period: 'Aug 2025 — May 2027 (Expected)',
-    details:
-      'GPA: 4.0/4.0 · Bloomington, IN, USA. Relevant coursework: Applied Machine Learning, Large Language Models, Applied Database Technologies.',
+    period: 'Aug 2025 — May 2027',
+    gpa: '4.0 / 4.0',
+    location: 'Bloomington, IN, USA',
+    details: 'Coursework: Applied Machine Learning, Large Language Models, Applied Database Technologies.',
   },
   {
     degree: 'B.Tech in Information Technology',
-    school: 'Charotar University of Science and Technology',
+    school: 'Charotar University of Science and Technology (CHARUSAT)',
     period: 'Oct 2021 — May 2025',
-    details: 'GPA: 8.83/10 · Anand, GJ, India.',
+    gpa: '8.83 / 10',
+    location: 'Anand, Gujarat, India',
+    details: 'Published two Springer papers on transfer learning for medical imaging.',
   },
 ];

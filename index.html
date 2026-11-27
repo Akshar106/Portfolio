@@ -6,25 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- If your deployed URL differs from this, update the og:url and og:image base. -->
-    <link rel="canonical" href="https://akshar-patel.vercel.app/" />
+    <link rel="canonical" href="https://akshar-patel-portfolio-zeta.vercel.app/" />
 
     <!-- Primary meta tags -->
     <title>Akshar Patel — AI/ML Engineer</title>
     <meta
       name="description"
-      content="Akshar Patel — AI/ML Engineer building LLM agents, RAG pipelines, and production ML systems. MS Data Science @ Indiana University (4.0 GPA)."
+      content="Akshar Patel — AI, ML, data, and software engineer building RAG pipelines, multi-agent systems, and reliable production ML. MS Data Science @ Indiana University (4.0 GPA)."
     />
+    <meta name="theme-color" content="#05070d" />
     <meta name="author" content="Akshar Patel" />
 
     <!-- Open Graph (controls link previews when shared on LinkedIn, etc.) -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://akshar-patel.vercel.app/" />
+    <meta property="og:url" content="https://akshar-patel-portfolio-zeta.vercel.app/" />
     <meta property="og:title" content="Akshar Patel — AI/ML Engineer" />
     <meta
       property="og:description"
-      content="Building LLM agents, RAG pipelines, and production ML systems. MS Data Science @ Indiana University (4.0 GPA)."
+      content="RAG pipelines, multi-agent systems, and reliable production ML. MS Data Science @ Indiana University (4.0 GPA). Open to full-time roles from May 2027."
     />
-    <meta property="og:image" content="https://akshar-patel.vercel.app/og-image.jpg" />
+    <meta property="og:image" content="https://akshar-patel-portfolio-zeta.vercel.app/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -35,7 +36,7 @@
       name="twitter:description"
       content="Building LLM agents, RAG pipelines, and production ML systems."
     />
-    <meta name="twitter:image" content="https://akshar-patel.vercel.app/og-image.jpg" />
+    <meta name="twitter:image" content="https://akshar-patel-portfolio-zeta.vercel.app/og-image.jpg" />
 
     <!-- Set theme class before paint to avoid a flash of the wrong theme -->
     <script>
@@ -45,6 +46,12 @@
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = stored ? stored === 'dark' : prefersDark || true;
           document.documentElement.classList.toggle('dark', isDark);
+          // Role lens (accent palette): ?for=<slug> wins, then last choice.
+          var slugs = { 'ai-engineer': 'ai', 'ml-engineer': 'ml', 'data-scientist': 'ds', 'software-engineer': 'swe' };
+          var q = new URLSearchParams(location.search).get('for');
+          var lens = q && (slugs[q] || (['ai', 'ml', 'ds', 'swe'].indexOf(q) > -1 && q));
+          lens = lens || localStorage.getItem('lens') || 'ai';
+          document.documentElement.setAttribute('data-lens', lens);
         } catch (e) {}
       })();
     </script>

@@ -1,8 +1,97 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Role-lens accent palettes (RGB triplets, consumed by tailwind.config.js).
+   Light mode shifts each ramp one step darker for readable contrast.
+   ai  → electric blue / cyan  (default brand)
+   ml  → violet / pink
+   ds  → emerald / lime
+   swe → orange / amber
+   ───────────────────────────────────────────────────────────────────────── */
+html {
+  --a-300: 142 198 255;
+  --a-400: 89 166 255;
+  --a-500: 51 133 251;
+  --a-600: 31 102 240;
+  --a-700: 26 81 220;
+  --a2: 34 211 238;
+}
+html:not(.dark) {
+  --a-300: 89 166 255;
+  --a-400: 51 133 251;
+  --a-500: 31 102 240;
+  --a-600: 26 81 220;
+  --a-700: 28 67 178;
+  --a2: 8 145 178;
+}
+
+html[data-lens='ml'] {
+  --a-300: 196 181 253;
+  --a-400: 167 139 250;
+  --a-500: 139 92 246;
+  --a-600: 124 58 237;
+  --a-700: 109 40 217;
+  --a2: 244 114 182;
+}
+html:not(.dark)[data-lens='ml'] {
+  --a-300: 167 139 250;
+  --a-400: 139 92 246;
+  --a-500: 124 58 237;
+  --a-600: 109 40 217;
+  --a-700: 91 33 182;
+  --a2: 219 39 119;
+}
+
+html[data-lens='ds'] {
+  --a-300: 110 231 183;
+  --a-400: 52 211 153;
+  --a-500: 16 185 129;
+  --a-600: 5 150 105;
+  --a-700: 4 120 87;
+  --a2: 190 242 100;
+}
+html:not(.dark)[data-lens='ds'] {
+  --a-300: 52 211 153;
+  --a-400: 16 185 129;
+  --a-500: 5 150 105;
+  --a-600: 4 120 87;
+  --a-700: 6 95 70;
+  --a2: 77 124 15;
+}
+
+html[data-lens='swe'] {
+  --a-300: 253 186 116;
+  --a-400: 251 146 60;
+  --a-500: 249 115 22;
+  --a-600: 234 88 12;
+  --a-700: 194 65 12;
+  --a2: 252 211 77;
+}
+html:not(.dark)[data-lens='swe'] {
+  --a-300: 251 146 60;
+  --a-400: 249 115 22;
+  --a-500: 234 88 12;
+  --a-600: 194 65 12;
+  --a-700: 154 52 18;
+  --a2: 180 83 9;
+}
+
+/* Brief cross-fade while the lens (accent palette) changes. */
+html.lens-switching *,
+html.lens-switching *::before,
+html.lens-switching *::after {
+  transition:
+    color 0.45s ease,
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease,
+    box-shadow 0.45s ease !important;
+}
 
 @layer base {
   html {
@@ -12,7 +101,7 @@
 
   body {
     @apply bg-slate-50 text-slate-600 antialiased transition-colors duration-300;
-    @apply dark:bg-slate-950 dark:text-slate-300;
+    @apply dark:bg-[#05070d] dark:text-slate-300;
   }
 
   ::selection {
@@ -24,31 +113,80 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-slate-100 dark:bg-slate-900;
+    @apply bg-slate-100 dark:bg-slate-950;
   }
   ::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-slate-300 dark:bg-slate-700;
+    @apply rounded-full bg-slate-300 dark:bg-slate-800;
   }
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-accent-400 dark:bg-accent-600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer components {
   /* Gradient text used for accents in headings */
   .text-gradient {
-    @apply bg-gradient-to-r from-accent-500 via-accent-400 to-cyan-400 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-accent-500 via-accent-400 to-accent2 bg-clip-text text-transparent;
   }
 
   /* Reusable card surface */
   .card {
     @apply rounded-2xl border border-slate-200 bg-white/70 backdrop-blur
-           transition-all duration-300 hover:-translate-y-1 hover:border-accent-400/60 hover:shadow-xl hover:shadow-accent-500/10
-           dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-accent-500/50;
+           transition-all duration-300 hover:border-accent-400/60 hover:shadow-xl hover:shadow-accent-500/10
+           dark:border-slate-800/80 dark:bg-slate-900/50 dark:hover:border-accent-500/50;
+  }
+
+  /* Cursor-following glow. A global pointer listener (App.tsx) sets --mx/--my. */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(var(--a-500) / 0.13),
+      transparent 60%
+    );
+  }
+  .spotlight:hover::before {
+    opacity: 1;
   }
 
   /* Section max-width container */
   .container-x {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Small mono "chip" used for tech stacks */
+  .chip {
+    @apply rounded-md border border-slate-200 bg-slate-100/70 px-2 py-0.5 font-mono text-[11px] text-slate-600
+           dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400;
+  }
+
+  /* Faint dotted backdrop for "technical" surfaces */
+  .bg-dots {
+    background-image: radial-gradient(currentColor 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* Flowing dashed connector for pipeline diagrams */
+  .dash-line {
+    background-image: linear-gradient(90deg, rgb(var(--a-500) / 0.7) 50%, transparent 50%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
   }
 }

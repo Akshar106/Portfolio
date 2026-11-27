@@ -5,19 +5,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Accent ramp (indigo -> blue). Use `accent` for primary actions.
+        // Accent ramp driven by CSS variables so the active "role lens" can
+        // re-tint the whole site (see src/index.css). Use `accent` for primary
+        // actions and `accent2` as the gradient partner.
         accent: {
-          50: '#eef6ff',
-          100: '#d9ebff',
-          200: '#bcdcff',
-          300: '#8ec6ff',
-          400: '#59a6ff',
-          500: '#3385fb',
-          600: '#1f66f0',
-          700: '#1a51dc',
-          800: '#1c43b2',
-          900: '#1d3c8c',
+          300: 'rgb(var(--a-300) / <alpha-value>)',
+          400: 'rgb(var(--a-400) / <alpha-value>)',
+          500: 'rgb(var(--a-500) / <alpha-value>)',
+          600: 'rgb(var(--a-600) / <alpha-value>)',
+          700: 'rgb(var(--a-700) / <alpha-value>)',
         },
+        accent2: 'rgb(var(--a2) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -41,6 +39,19 @@ export default {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
         },
+        packet: {
+          '0%': { top: '0%', opacity: '0' },
+          '10%': { opacity: '1' },
+          '90%': { opacity: '1' },
+          '100%': { top: '100%', opacity: '0' },
+        },
+        blink: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0' },
+        },
+        'dash-flow': {
+          to: { 'background-position': '16px 0' },
+        },
         aurora: {
           '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
           '33%': { transform: 'translate(40px, -30px) scale(1.12)' },
@@ -53,6 +64,9 @@ export default {
         'gradient-x': 'gradient-x 6s ease infinite',
         marquee: 'marquee 38s linear infinite',
         aurora: 'aurora 16s ease-in-out infinite',
+        packet: 'packet 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite',
+        blink: 'blink 1.1s step-end infinite',
+        'dash-flow': 'dash-flow 1.2s linear infinite',
       },
     },
   },
