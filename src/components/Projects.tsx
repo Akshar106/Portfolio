@@ -52,7 +52,7 @@ function PipelineInline({ steps }: { steps: string[] }) {
   );
 }
 
-function ProjectCard({ project, featured }: { project: Project; featured: boolean }) {
+function ProjectCard({ project, featured, wide = false }: { project: Project; featured: boolean; wide?: boolean }) {
   const { lens } = useLens();
   const matches = project.lenses.includes(lens);
 
@@ -63,7 +63,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ type: 'spring', stiffness: 260, damping: 32 }}
-      className={`card spotlight group flex flex-col overflow-hidden ${featured ? 'md:col-span-2' : ''}`}
+      className={`card spotlight group flex flex-col overflow-hidden ${featured || wide ? 'md:col-span-2' : ''}`}
     >
       {/* Window chrome */}
       <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-50/80 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-950/40">
@@ -212,7 +212,13 @@ export default function Projects() {
       <LayoutGroup>
         <div className="grid gap-6 md:grid-cols-2">
           {ordered.map((project, i) => (
-            <ProjectCard key={project.id} project={project} featured={i === 0} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              featured={i === 0}
+              // Featured card spans the full row; if the rest can't pair up evenly, widen the last one too.
+              wide={i > 0 && i === ordered.length - 1 && ordered.length % 2 === 0}
+            />
           ))}
         </div>
       </LayoutGroup>

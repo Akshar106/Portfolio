@@ -45,8 +45,8 @@ export const lenses: Record<Lens, LensInfo> = {
     metrics: [
       { value: '98.0%', label: 'app-routing accuracy, up from 88.9%', source: 'Indiana University' },
       { value: '<25s', label: 'compliance lookups, down from 5–10 min', source: 'Hitachi' },
+      { value: '0', label: 'wrong answers on 50 test queries, multi-agent RAG', source: 'Hitachi' },
       { value: '20hrs', label: 'saved every week by an AI autograder', source: 'Indiana University' },
-      { value: '98%', label: 'lecture-first source ranking, up from 34%', source: 'EduPilot' },
     ],
   },
   ml: {
@@ -54,16 +54,16 @@ export const lenses: Record<Lens, LensInfo> = {
     slug: 'ml-engineer',
     label: 'ML Engineer',
     short: 'ML Eng',
-    roles: ['ML Engineer', 'fine-tunes transformers', 'trains vision models on GPUs'],
+    roles: ['ML Engineer', 'ships forecasting models to prod', 'fine-tunes transformers on GPUs'],
     summary:
-      'ML engineer who takes models from notebook to production — fine-tuning RoBERTa with LoRA on GPU clusters, building multimodal text-image models, and hardening retrieval systems with caching, circuit breakers, and fallbacks.',
+      'ML engineer who takes models from notebook to production — leakage-safe forecasting with MLflow-gated retraining on AWS Lambda, fine-tuning RoBERTa with LoRA on GPU clusters, and building multimodal text-image models.',
     resumeUrl: '/resumes/Akshar_Patel_Resume_ML_Engineer.pdf',
     resumeFile: 'Akshar_Patel_Resume_ML_Engineer.pdf',
     metrics: [
       { value: '+9', label: 'macro-F1 points over classical baselines', source: 'IU Research' },
       { value: '0.82', label: 'ROC-AUC, multimodal CNN + ViT', source: 'IU Research' },
+      { value: '−23%', label: 'forecast error vs best baseline (164s → 127s)', source: 'Stopwatch' },
       { value: '98.0%', label: 'query-routing accuracy, up from 88.9%', source: 'Indiana University' },
-      { value: '97%', label: 'accuracy, 4-CNN retinopathy ensemble', source: 'Project' },
     ],
   },
   ds: {
@@ -90,11 +90,11 @@ export const lenses: Record<Lens, LensInfo> = {
     short: 'SWE',
     roles: ['Software Engineer', 'builds fault-tolerant APIs', 'ships tested, CI-backed code'],
     summary:
-      'Software engineer who builds reliable, well-tested backend and full-stack systems — distributed LLM routing at 800 req/s, fault-tolerant APIs with circuit breakers, and CI/CD-backed deployments on AWS and Azure.',
+      'Software engineer who builds reliable, well-tested backend and full-stack systems — distributed LLM routing at 566 req/s, fault-tolerant APIs with circuit breakers, and CI/CD-backed deployments on AWS and Azure.',
     resumeUrl: '/resumes/Akshar_Patel_Resume_Software_Engineer.pdf',
     resumeFile: 'Akshar_Patel_Resume_Software_Engineer.pdf',
     metrics: [
-      { value: '800', label: 'req/s at 24ms P95 latency', source: 'AdaptiveRoute' },
+      { value: '566', label: 'req/s at 37ms P95 latency in load tests', source: 'AdaptiveRoute' },
       { value: '206', label: 'automated tests · 91% coverage', source: 'AdaptiveRoute' },
       { value: '31ms', label: 'API responses with caching + failover', source: 'Indiana University' },
       { value: '50+', label: 'monthly active users after rollout', source: 'Hitachi' },
@@ -126,8 +126,8 @@ export const about = {
   // 2–3 short paragraphs. Keep it human and specific.
   paragraphs: [
     "I'm an AI/ML engineer and MS Data Science student at Indiana University Bloomington (4.0 GPA). I care most about the parts of AI that make it dependable — retrieval, routing, evaluation, and reliability — the work that turns a promising demo into something people use every day.",
-    'Right now I\'m a part-time AI Engineer at IU, where my routing system sends questions to the right one of 33 university applications with 98.0% accuracy. This summer at Hitachi Global Air Power I shipped a RAG assistant in Microsoft Teams that cut compliance lookups from minutes to seconds, and modeled demand across 42,000+ material-plant pairs to surface up to $23.5M in potential savings.',
-    "Before that: mental-health NLP and vision research on IU's Big Red 200 GPUs, production RAG APIs at Business Optima, NLP at ScaleCapacity, and two Springer-published papers on medical imaging. I'm looking for full-time roles starting May 2027.",
+    'Right now I\'m a part-time AI Engineer at IU, where my routing system sends questions to the right one of 33 university applications with 98.0% accuracy. This summer at Hitachi Global Air Power I led the project behind a RAG assistant in Microsoft Teams that cut compliance lookups from minutes to seconds, presented it to the CEO, and modeled demand across 42,000+ material-plant pairs to surface up to $23.5M in potential savings.',
+    "Before that: mental-health NLP and vision research on IU's Big Red 200 GPUs, production RAG APIs and CrewAI agents at Business Optima, NLP and semantic résumé search at ScaleCapacity, Power BI analytics at Helios Solutions, and two Springer-published papers on medical imaging. I'm looking for full-time roles starting May 2027.",
   ],
   // Quick facts shown as a small stat row
   stats: [
@@ -151,6 +151,7 @@ export const skills: SkillGroup[] = [
       'LangChain',
       'LangGraph',
       'Multi-agent orchestration',
+      'CrewAI',
       'Model Context Protocol (MCP)',
       'Prompt Engineering',
       'LLM Evaluation',
@@ -165,7 +166,7 @@ export const skills: SkillGroup[] = [
     id: 'retrieval',
     category: 'Retrieval & Vector Search',
     lenses: ['ai', 'ml'],
-    items: ['Hybrid Search', 'BM25', 'Rank Fusion', 'Cross-Encoder Reranking', 'Embeddings', 'pgvector', 'FAISS', 'Pinecone'],
+    items: ['Hybrid Search', 'BM25', 'Rank Fusion', 'Cross-Encoder Reranking', 'Embeddings', 'Sentence Transformers', 'pgvector', 'FAISS', 'Pinecone'],
   },
   {
     id: 'ml',
@@ -184,6 +185,8 @@ export const skills: SkillGroup[] = [
       'Vision Transformers',
       'CNNs',
       'Transfer Learning',
+      'Multimodal Learning',
+      'Time-Series Forecasting',
     ],
   },
   {
@@ -200,7 +203,11 @@ export const skills: SkillGroup[] = [
       'Statistical Inference',
       'Cross-Validation',
       'Feature Engineering',
+      'Class Imbalance',
+      'Leakage Checks',
       'Error Analysis',
+      'Power BI',
+      'Azure Data Factory',
       'Matplotlib',
       'Seaborn',
     ],
@@ -209,7 +216,7 @@ export const skills: SkillGroup[] = [
     id: 'lang',
     category: 'Languages',
     lenses: ['swe'],
-    items: ['Python', 'Java', 'C#', 'TypeScript', 'JavaScript', 'SQL', 'C++'],
+    items: ['Python', 'Java', 'C#', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS', 'C++'],
   },
   {
     id: 'backend',
@@ -225,14 +232,16 @@ export const skills: SkillGroup[] = [
   },
   {
     id: 'cloud',
-    category: 'Cloud & DevOps',
-    lenses: ['swe', 'ai'],
+    category: 'Cloud, DevOps & MLOps',
+    lenses: ['swe', 'ai', 'ml'],
     items: [
-      'AWS (EC2, ECR, ECS Fargate, RDS, ElastiCache, S3)',
+      'AWS (EC2, ECR, ECS Fargate, Lambda, RDS, ElastiCache, S3)',
       'Azure (App Service)',
       'Docker',
       'Terraform',
       'GitHub Actions',
+      'MLflow',
+      'Model Monitoring',
       'OpenTelemetry',
       'Prometheus',
       'Linux',
@@ -251,7 +260,9 @@ export const skills: SkillGroup[] = [
       'OOP',
       'CI/CD',
       'Unit & Integration Testing',
+      'pytest · Vitest',
       'OIDC SSO · JWT · RBAC',
+      'Agile · SDLC · JIRA',
     ],
   },
 ];
@@ -280,7 +291,6 @@ export const experience: Experience[] = [
   {
     id: 'iu-ai',
     role: 'AI Engineer',
-    roleByLens: { swe: 'Software Engineer' },
     company: 'Indiana University Bloomington',
     location: 'Bloomington, IN',
     period: 'Oct 2025 — Present',
@@ -310,15 +320,15 @@ export const experience: Experience[] = [
         lenses: ['ai', 'ml', 'swe'],
       },
       {
-        text: 'Saved 20 hours weekly with an AI autograder (Flask + Azure App Service) that evaluates 500–600 Canvas submissions against instructor-defined rubrics.',
-        lenses: ['ai'],
+        text: 'Saved faculty 20 hours weekly with an LLM autograder (Flask on Azure App Service) that scores 500–600 Canvas submissions across courses against rubrics, with instructor override.',
+        lenses: ['ai', 'ml', 'swe'],
       },
       {
         text: 'Created a Text-to-SQL analytics prototype that lets dining managers query operational data in natural language — structured LLM interpretation, validated SQL generation, and access controls at 2.2 s P95 model latency.',
         lenses: ['ai', 'ds'],
       },
       {
-        text: 'Built a secure IT ticket-routing prototype using FastAPI, hybrid search (BM25 + semantic retrieval), and ServiceNow REST APIs; enforced OIDC SSO, JWT validation, and RBAC.',
+        text: 'Built a secure IT ticket-routing prototype using FastAPI, hybrid search (BM25 + semantic retrieval), and ServiceNow REST APIs, secured with OIDC SSO, JWT validation, and RBAC, delivered in Agile sprints.',
         lenses: ['swe'],
       },
       {
@@ -339,18 +349,19 @@ export const experience: Experience[] = [
       'Shipped an enterprise AI assistant in Microsoft Teams and ran the inventory analytics behind a multi-million-dollar savings opportunity.',
     metrics: [
       { value: '<25s', label: 'lookups (from 5–10 min)', lenses: ['ai', 'ml', 'swe'] },
-      { value: '$23.5M', label: 'potential savings identified', lenses: ['ds', 'ml'] },
+      { value: '0', label: 'wrong answers on 50 test queries', lenses: ['ai'] },
+      { value: '$23.5M', label: 'potential savings identified', lenses: ['ds', 'ml', 'swe'] },
+      { value: '47.9%', label: 'safety-stock reduction', lenses: ['ds', 'ml'] },
       { value: '50+', label: 'monthly active users', lenses: ['ai', 'swe'] },
       { value: '42K+', label: 'material-plant pairs modeled', lenses: ['ds'] },
-      { value: '10', label: 'SAP tables exposed via MCP', lenses: ['ai'] },
     ],
     highlights: [
       {
-        text: 'Cut engineering and compliance information retrieval from 5–10 minutes to under 25 seconds by deploying a RAG assistant in Microsoft Teams using Copilot Studio and Azure AI Search.',
+        text: 'Led the project that cut engineering and compliance lookups from 5–10 minutes to under 25 seconds by deploying a RAG assistant in Microsoft Teams with Copilot Studio and Azure AI Search.',
         lenses: ['ai', 'ml', 'swe'],
       },
       {
-        text: 'Architected a multi-agent system connecting departmental agents to cross-reference engineering drawings and country-specific regulations for compliance reviews.',
+        text: 'Reached zero incorrect answers on 50 test queries with a multi-agent system that cross-references 1M+ engineering drawings and regulations from 100+ countries.',
         lenses: ['ai'],
       },
       {
@@ -358,15 +369,15 @@ export const experience: Experience[] = [
         lenses: ['ai', 'ds', 'swe'],
       },
       {
-        text: 'Identified up to $23.5M in potential safety-stock savings by modeling material demand across 42,000+ material-plant pairs to evaluate inventory optimization opportunities.',
-        lenses: ['ds', 'ml'],
+        text: 'Identified up to $23.5M in potential safety-stock savings — a 47.9% reduction — by modeling demand in SQL across 42,000+ material-plant pairs with 52 weeks of history and six-month forecasts.',
+        lenses: ['ds', 'ml', 'swe'],
       },
       {
         text: 'Raised inventory data quality across 16 Azure SQL tables — correcting negative demand values and duplicate weekly records, and investigating forecast-driven demand discrepancies.',
         lenses: ['ds', 'ml'],
       },
       {
-        text: 'Rolled the assistant out to ~100 employees across 5 departments, reaching 50+ monthly active users; ran training sessions and presented results to executives.',
+        text: 'Rolled the assistant out to ~100 employees across 5 departments, reaching 50+ monthly active users; ran training sessions and presented results to the CEO and other executives.',
         lenses: ['ai', 'swe'],
       },
     ],
@@ -375,7 +386,7 @@ export const experience: Experience[] = [
   {
     id: 'iu-ra',
     role: 'Research Assistant',
-    company: 'Indiana University Bloomington',
+    company: 'Indiana University · Kelley School of Business',
     location: 'Bloomington, IN',
     period: 'Jan 2026 — May 2026',
     type: 'Part-time',
@@ -383,7 +394,7 @@ export const experience: Experience[] = [
     metrics: [
       { value: '+9', label: 'macro-F1 points', lenses: ALL },
       { value: '0.82', label: 'ROC-AUC (multimodal)', lenses: ALL },
-      { value: '700K', label: 'Reddit posts', lenses: ALL },
+      { value: '700K+', label: 'Reddit posts', lenses: ALL },
     ],
     highlights: [
       {
@@ -408,11 +419,12 @@ export const experience: Experience[] = [
     location: 'San Francisco, CA (Remote)',
     period: 'Oct 2024 — Feb 2025',
     type: 'Internship',
-    description: 'Built production document-search and RAG services for healthcare and legal clients.',
+    description: 'Built production document-search and RAG services for healthcare and legal clients, plus agentic automation for internal operations.',
     metrics: [
       { value: '250ms', label: 'retrieval latency', lenses: ALL },
       { value: '60%', label: 'fewer repeat lookups', lenses: ALL },
-      { value: '500+', label: 'documents indexed', lenses: ALL },
+      { value: '40%', label: 'less manual query handling', lenses: ['ai', 'ml', 'swe'] },
+      { value: '500+', label: 'documents indexed', lenses: ['ds'] },
     ],
     highlights: [
       {
@@ -431,8 +443,16 @@ export const experience: Experience[] = [
         text: 'Containerized services with Docker and automated deployments to AWS EC2, ECR, and S3 with GitHub Actions CI/CD.',
         lenses: ['ai', 'swe'],
       },
+      {
+        text: 'Increased operational efficiency 15% with 5+ CrewAI agents for email outreach and Selenium-driven LinkedIn navigation.',
+        lenses: ['ai', 'swe'],
+      },
+      {
+        text: 'Cut manual query handling 40% with an n8n chatbot built on Pinecone semantic retrieval.',
+        lenses: ['ai', 'ml'],
+      },
     ],
-    tech: ['Flask', 'FAISS', 'BM25', 'MongoDB', 'Docker', 'AWS', 'GitHub Actions'],
+    tech: ['Flask', 'FAISS', 'BM25', 'MongoDB', 'CrewAI', 'n8n', 'Pinecone', 'Selenium', 'Docker', 'AWS', 'GitHub Actions'],
   },
   {
     id: 'scalecapacity',
@@ -441,11 +461,12 @@ export const experience: Experience[] = [
     location: 'Los Angeles, CA (Remote)',
     period: 'Jun 2024 — Aug 2024',
     type: 'Internship',
-    description: 'Built an NLP spam-detection system and ran large-scale exploratory analysis on unstructured text.',
+    description: 'Built an NLP spam-detection system and a semantic résumé search, and ran large-scale exploratory analysis on unstructured text.',
     metrics: [
       { value: '97%', label: 'precision', lenses: ALL },
       { value: '94%', label: 'recall', lenses: ALL },
-      { value: '50K+', label: 'text records analyzed', lenses: ALL },
+      { value: '30%', label: 'faster candidate screening', lenses: ['ai', 'ml', 'swe'] },
+      { value: '50K+', label: 'text records analyzed', lenses: ['ds'] },
     ],
     highlights: [
       {
@@ -460,8 +481,37 @@ export const experience: Experience[] = [
         text: 'Benchmarked 5+ classifiers (Naive Bayes, Logistic Regression, SVM, Random Forest, ensembles) using stratified cross-validation and hyperparameter tuning.',
         lenses: ['ds', 'ml', 'ai'],
       },
+      {
+        text: 'Shortened candidate screening time 30% with a résumé search over 1,000+ résumés embedded with Sentence Transformers (all-MiniLM-L6-v2) and indexed in FAISS for sub-second retrieval.',
+        lenses: ALL,
+      },
     ],
-    tech: ['Python', 'NLP', 'TF-IDF', 'scikit-learn', 'PostgreSQL', 'Pandas'],
+    tech: ['Python', 'NLP', 'TF-IDF', 'scikit-learn', 'Sentence Transformers', 'FAISS', 'PostgreSQL', 'Pandas'],
+  },
+  {
+    id: 'helios',
+    role: 'Data Analyst Intern',
+    company: 'Helios Solutions',
+    location: 'Vadodara, India',
+    period: 'May 2023 — Jun 2023',
+    type: 'Internship',
+    description: 'Tuned Azure ETL pipelines and built Power BI dashboards for faster, data-driven decisions.',
+    metrics: [
+      { value: '15%', label: 'faster data loading', lenses: ALL },
+      { value: '20%', label: 'faster decision turnaround', lenses: ALL },
+      { value: '100K+', label: 'records visualized', lenses: ALL },
+    ],
+    highlights: [
+      {
+        text: 'Reduced data loading time 15% by tuning Azure Data Factory ETL pipelines alongside the data engineering team.',
+        lenses: ALL,
+      },
+      {
+        text: 'Improved decision turnaround 20% with 3 Power BI dashboards drawn from 100K+ records using SQL and Pandas.',
+        lenses: ALL,
+      },
+    ],
+    tech: ['Azure Data Factory', 'Power BI', 'SQL', 'Pandas'],
   },
 ];
 
@@ -494,14 +544,14 @@ export const projects: Project[] = [
       'An adaptive router that sends each request to the best of 5 specialized LLM agents — scoring semantic similarity, historical success, latency, cost, and load — with a reproducible benchmark of four routing strategies.',
     pipeline: ['Request', 'Score: similarity · history · latency · cost · load', '5 specialist agents', 'Retry · failover · idempotency', 'Response'],
     metrics: [
-      { value: '800', label: 'req/s' },
-      { value: '24ms', label: 'P95 latency' },
+      { value: '566', label: 'req/s in load tests' },
+      { value: '37ms', label: 'P95 latency' },
       { value: '206', label: 'tests · 91% cov' },
       { value: '43×', label: 'faster embed routing' },
     ],
     highlights: [
       'Fault-tolerant async execution with retries, failover, idempotency keys, and rate limiting.',
-      'Benchmarked 4 routing strategies across 150 tasks and 900 LLM calls — 94% task success with LLM routing.',
+      'Benchmarked 4 routing strategies across 150 tasks and 900 LLM calls — 94% task success with LLM routing; embedding routing was 43× faster.',
       'Deployed on AWS ECS Fargate, RDS, and ElastiCache with Terraform, GitHub Actions CI/CD, and OpenTelemetry/Prometheus monitoring.',
     ],
     stack: ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'Terraform', 'AWS ECS Fargate', 'OpenTelemetry', 'Prometheus'],
@@ -520,19 +570,42 @@ export const projects: Project[] = [
       { value: '98%', label: 'lecture-first ranking' },
       { value: '34%', label: 'baseline ranking' },
       { value: '8–16s', label: 'responses (was 40s)' },
-      { value: '2×', label: 'request capacity' },
+      { value: '453', label: 'backend tests' },
     ],
     highlights: [
       'Raised lecture-first source ranking from 34% to 98% across 44 queries with hybrid retrieval while maintaining keyword recall.',
-      'Cut response time 60–80% (40s → 8–16s) and doubled request capacity by optimizing LLM routing, local grounding, and FastAPI performance.',
+      'Cut response time 60–80% (40s → 8–16s) by tuning LLM routing and local grounding — backed by 453 backend tests.',
       'v1 shipped a 7-stage multi-agent pipeline with an LLM-as-judge eval suite (50 cases, 8 metrics) that quantified a 3.7× citation-accuracy gap between 70B and 8B models.',
     ],
     stack: ['LangGraph', 'FastAPI', 'pgvector', 'Redis', 'Next.js', 'Docker'],
-    lenses: ['ai', 'ml', 'ds'],
+    lenses: ['ai', 'ml', 'ds', 'swe'],
     github:
       'https://github.com/Akshar106/EduPilot-A-Multi-Agent-Source-Grounded-Educational-AI-System-for-Adaptive-and-Cross-Domain-Learning',
     githubLabel: 'v1 source',
     note: 'v2 source is private — happy to walk through it.',
+  },
+  {
+    id: 'stopwatch',
+    title: 'Stopwatch',
+    subtitle: 'Live Transit Delay Forecasting',
+    year: '2026',
+    summary:
+      'An end-to-end ML system that predicts Boston bus and train delays 10–30 minutes ahead from real-time transit data ingested every minute — trained on 5.5M rows, evaluated on 1.7M forecasts from a later week, and live on AWS.',
+    pipeline: ['Live MBTA feed · every minute', 'Point-in-time features (leakage-safe)', 'LightGBM + PyTorch models', 'MLflow tracking · drift monitoring', 'Forecasts on AWS Lambda'],
+    metrics: [
+      { value: '−23%', label: 'forecast error vs baseline' },
+      { value: '127s', label: 'avg error (was 164s)' },
+      { value: '5.5M', label: 'training rows' },
+      { value: '1.7M', label: 'test forecasts' },
+    ],
+    highlights: [
+      'Prevented leakage with time-based splits and point-in-time features; checks found zero test rows using future data.',
+      'Weekly retraining promotes a new model only if it passes accuracy checks, with MLflow tracking and drift monitoring.',
+      'Deployed on AWS Lambda with Docker and Terraform; automated data pipelines and retraining run on GitHub Actions.',
+    ],
+    stack: ['LightGBM', 'PyTorch', 'MLflow', 'AWS Lambda', 'Docker', 'Terraform', 'GitHub Actions'],
+    lenses: ['ml', 'ds', 'swe'],
+    github: 'https://github.com/Akshar106/stopwatch',
   },
   {
     id: 'bloomington-bus',
@@ -594,10 +667,10 @@ export const projects: Project[] = [
 
 /** Project order per lens — the first one becomes the large featured card. */
 export const projectOrder: Record<Lens, string[]> = {
-  ai: ['edupilot', 'adaptiveroute', 'intellisphere', 'diabetic-retinopathy', 'bloomington-bus'],
-  ml: ['diabetic-retinopathy', 'edupilot', 'adaptiveroute', 'intellisphere', 'bloomington-bus'],
-  ds: ['diabetic-retinopathy', 'edupilot', 'intellisphere', 'adaptiveroute', 'bloomington-bus'],
-  swe: ['adaptiveroute', 'bloomington-bus', 'edupilot', 'intellisphere', 'diabetic-retinopathy'],
+  ai: ['edupilot', 'adaptiveroute', 'intellisphere', 'stopwatch', 'diabetic-retinopathy', 'bloomington-bus'],
+  ml: ['stopwatch', 'edupilot', 'diabetic-retinopathy', 'adaptiveroute', 'intellisphere', 'bloomington-bus'],
+  ds: ['stopwatch', 'diabetic-retinopathy', 'edupilot', 'intellisphere', 'adaptiveroute', 'bloomington-bus'],
+  swe: ['adaptiveroute', 'edupilot', 'stopwatch', 'bloomington-bus', 'intellisphere', 'diabetic-retinopathy'],
 };
 
 // ── Publications ──────────────────────────────────────────────────────────
